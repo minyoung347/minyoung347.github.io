@@ -45,7 +45,17 @@ Work Experience
 Publications
 ======
   <ul>{% for post in site.publications reversed %}
-    {% if post.category != 'media' %}
+    {% if post.category != 'media' and post.category != 'working_papers' %}
+      {% include archive-single-cv.html %}
+    {% endif %}
+  {% endfor %}</ul>
+
+<br>
+
+Working Papers
+======
+  <ul>{% for post in site.publications reversed %}
+    {% if post.category == 'working_papers' %}
       {% include archive-single-cv.html %}
     {% endif %}
   {% endfor %}</ul>
